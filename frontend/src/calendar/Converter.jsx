@@ -14,7 +14,10 @@ export default function Converter({ onUnlock }) {
     const Y = +y, M = +m, D = +d;
     if (!Y || !D) return;
     if (dir === "e2g") {
-      if (isSecret({ y: Y, m: M, d: D })) return onUnlock();
+      if (isSecret({ y: Y, m: M, d: D })) {
+        setResult("");
+        return onUnlock();
+      }
       const g = ethToGreg(Y, M, D);
       setResult(new Date(Date.UTC(g.y, g.m - 1, g.d)).toDateString());
     } else {
@@ -33,12 +36,12 @@ export default function Converter({ onUnlock }) {
         <button className={dir === "e2g" ? "on" : ""} onClick={() => { setDir("e2g"); setResult(""); }}>ኢትዮጵያ → Gregorian</button>
         <button className={dir === "g2e" ? "on" : ""} onClick={() => { setDir("g2e"); setResult(""); }}>Gregorian → ኢትዮጵያ</button>
       </div>
-      <form onSubmit={convert} className="conv-form">
-        <input inputMode="numeric" placeholder="Day" value={d} onChange={(e) => setD(e.target.value)} />
+      <form onSubmit={convert} className="conv-form" autoComplete="off">
+        <input inputMode="numeric" autoComplete="off" placeholder="Day" value={d} onChange={(e) => setD(e.target.value)} />
         <select value={m} onChange={(e) => setM(e.target.value)}>
           {months.map((name, i) => <option key={i} value={i + 1}>{name}</option>)}
         </select>
-        <input inputMode="numeric" placeholder="Year" value={y} onChange={(e) => setY(e.target.value)} />
+        <input inputMode="numeric" autoComplete="off" placeholder="Year" value={y} onChange={(e) => setY(e.target.value)} />
         <button type="submit">Convert</button>
       </form>
       {result && <p className="conv-result">{result}</p>}
