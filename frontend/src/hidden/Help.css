@@ -1,0 +1,130 @@
+.help {
+    padding: var(--space-xl) var(--space-lg);
+  }
+  
+  .help-header {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .help-title {
+    font-size: var(--font-size-2xl);
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  
+  .help-subtitle {
+    color: var(--ink-light);
+    margin-top: 4px;
+    font-size: var(--font-size-sm);
+  }
+  
+  .emergency-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .emergency-card {
+    background: #C2185B;  /* Medium magenta-pink — lighter than before, darker than bg */
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    gap: 16px;
+    min-height: 80px;
+  }
+  
+  .emergency-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .emergency-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #FFE4EC;  /* Soft light pink for numbers — readable but feminine */
+    flex-shrink: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  .emergency-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .emergency-label {
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    margin-bottom: 2px;
+  }
+  
+  .emergency-desc {
+    font-size: var(--font-size-sm);
+    opacity: 0.85;
+    line-height: 1.4;
+  }
+  
+  .emergency-phone {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+  
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .step-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+  }
+  
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .step-icon {
+    font-size: 1.4rem;
+  }
+  
+  .step-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: var(--font-size-base);
+  }
+  
+  .step-text {
+    color: var(--ink-light);
+    white-space: pre-line;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+  .help-link-inline {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  
+  .help-link-inline:active {
+    color: var(--accent);
+  }

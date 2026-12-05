@@ -1,7 +1,57 @@
-/* OWNER: Person 3. Global colours/type. Other people use these variables, they don't edit this file. */
-:root { --ink: #1f2933; --accent: #2f5d8a; --soft: #eef3f8; --line: #d5dde5; --bg: #ffffff; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink);
-  font-family: "Noto Sans Ethiopic", "Nyala", system-ui, -apple-system, "Segoe UI", sans-serif; }
-button { cursor: pointer; font: inherit; }
-a { color: var(--accent); }
+:root {
+  /* Feminine, calming pink/blush palette */
+  --bg: #FDF2F8;          /* Very soft blush background */
+  --surface: #FFFFFF;     /* Clean white cards */
+  --primary: #9D174D;     /* Deep rose for headers & active text */
+  --primary-soft: #FCE7F3;/* Light pink for active pills/backgrounds */
+  --accent: #DB2777;      /* Vibrant pink for buttons & highlights */
+  --accent-soft: #FDF2F8; 
+  --ink: #311B2E;         /* Dark plum for main text (softer than black) */
+  --ink-light: #703A5A;   /* Muted plum for secondary text */
+  --line: #FBCFE8;        /* Soft pink borders */
+  --danger: #C62828;
+  --danger-light: #FDE8E8;
+
+  /* Typography — clean system stack */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Ethiopic', 'Noto Sans', sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 26px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 28px;
+
+  /* Radii & shadows */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 3px rgba(49, 27, 46, 0.06);
+  --shadow-md: 0 4px 14px rgba(49, 27, 46, 0.08);
+
+  /* Interactive */
+  --tap-target: 44px;
+  --transition: 0.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: var(--primary); text-decoration: none; }

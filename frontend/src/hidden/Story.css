@@ -1,8 +1,195 @@
-/* OWNER: Person 3 */
-.story { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; }
-.story-back { background: none; border: none; font-size: 1rem; padding: 0; margin-bottom: 8px; }
-.story-text { font-size: 1.15rem; line-height: 1.7; }
-.story-choice { display: block; width: 100%; padding: 14px; margin: 10px 0; border-radius: 14px;
-  border: 2px solid var(--accent); background: #fff; font-size: 1rem; text-align: left; }
-.story-end { background: var(--soft); padding: 16px; border-radius: 14px; margin-top: 16px; }
-.story-fact { font-weight: 600; }
+.story {
+  padding: var(--space-lg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.back-button {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap-target);
+  padding: 0 8px;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background var(--transition);
+}
+
+.dot.active {
+  background: var(--accent);
+}
+
+.story-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.story-text {
+  font-size: var(--font-size-lg);
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.choice-button {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  font-size: var(--font-size-base);
+  color: var(--ink);
+  text-align: left;
+  min-height: var(--tap-target);
+  transition: all var(--transition);
+  line-height: 1.5;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.choice-button:active {
+  border-color: var(--accent);
+  background: var(--primary-soft);
+  transform: scale(0.98);
+}
+
+.choice-text { flex: 1; }
+
+.choice-arrow {
+  font-size: 1.8rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* --- ENDING SCREEN --- */
+.ending {
+  animation: fadeIn 0.4s ease;
+}
+
+/* Psychology card — soft pink, flat */
+.ending-psych {
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--primary-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  font-style: italic;
+}
+
+/* Law header separator */
+.law-header {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--primary);
+  margin: var(--space-lg) 0 var(--space-md) 0;
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--line);
+}
+
+/* Fact cards — FLAT WHITE, NO LEFT EDGE */
+.ending-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.fact-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  /* border-left removed */
+}
+
+.fact-text {
+  font-size: var(--font-size-base);
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+.fact-source {
+  font-size: var(--font-size-sm);
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+/* Help block — magenta background, clickable numbers */
+.ending-help {
+  background: var(--primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.ending-help-text {
+  font-size: var(--font-size-base);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Clickable phone links inside the help block */
+.help-link {
+  color: #FFE4EC; /* Soft light pink for contrast on magenta */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.help-link:active {
+  background: rgba(255, 255, 255, 0.2);
+}

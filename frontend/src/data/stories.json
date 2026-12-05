@@ -1,30 +1,138 @@
-[
-  {
-    "id": "hanna",
-    "title": "የሀና እራት · Hanna's dinner",
-    "start": "s1",
-    "screens": {
-      "s1": {
-        "text": "TODO(AM): Hanna's husband comes home angry because dinner is late. He raises his hand. Later her mother says, 'All husbands do this. Be patient.'",
-        "choices": [
-          { "label": "TODO(AM): Stay quiet, it's normal", "next": "s2a" },
-          { "label": "TODO(AM): Tell a close friend", "next": "s2b" }
-        ]
+{
+  "stories": [
+    {
+      "id": "hanna",
+      "icon": "🍽️",
+      "en": {
+        "title": "Hanna's Dinner",
+        "preview": "Her husband hits her; relatives say keep it in the family.",
+        "screens": [
+          { "id": 1, "text": "Hanna walks in late after a bus delay and dinner isn't on the table. Her husband snaps and hits her. Relatives nearby murmur, 'Marriage has rough patches — keep it inside the family.' Hanna's stomach tightens, yet a quiet voice asks, 'Did I push him too far?'", "choices": [ { "text": "Swallow it, keep the peace, and blame herself for coming home late.", "next": "end1" }, { "text": "Step outside to breathe, call a trusted friend or 7711, and talk it through.", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "When someone lives with sudden anger, self-blame is often a survival reflex — if it's your fault, you feel like you can control it next time. But hitting isn't 'discipline,' and your body isn't weak for freezing up.", "facts": [ { "id": "MYTH-1", "text": "Hitting a spouse is a criminal offense, even when people call it a 'family matter.'", "source": "Constitution Art. 16, 35; Criminal Code Art. 564" }, { "id": "LAW-1", "text": "A husband or partner who injures her is punished the same way as anyone else.", "source": "Criminal Code Arts. 555–560, 564" }, { "id": "STAT-3", "text": "Most Ethiopians say wife-beating is never justified.", "source": "Afrobarometer AD861 (2024)" } ], "help": "7711 (free, confidential) | Emergency: 991" },
+          "end2": { "psych": "Stepping out to breathe helps your body come out of fight-or-flight so you can think clearly again. Feeling shaken or tearful doesn't mean you're 'destroying the family' — harming someone is what breaks trust, not speaking to someone safe.", "facts": [ { "id": "MYTH-5", "text": "The violence is what harms the family, not telling someone. You can talk to 7711 without giving your name.", "source": "UNFPA on 7711 confidentiality" }, { "id": "LAW-2", "text": "Getting injuries checked and recorded at a health facility helps if you later decide to report.", "source": "Criminal Code Arts. 556, 560" } ], "help": "7711 (free, confidential) | Emergency: 991" }
+        }
       },
-      "s2a": {
-        "text": "TODO(AM): Weeks pass. It happens again, and worse. Hanna wonders: does he really have the right?",
-        "choices": [{ "label": "TODO(AM): What does the law say?", "next": "end1" }]
+      "am": {
+        "title": "ሃና እና ምሳዋ",
+        "preview": "ባሏ ሲመታት ዘመድ 'ቤተሰብ ውስጥ ይቆይ' ይላል።",
+        "screens": [
+          { "id": 1, "text": "ሃና በመጓጓዣ መዘግየት ምክንያት ዘግይታ ገባች፤ ምሳም በሰዓቱ አልደረሰም። ባሏ ተቆጥቶ መታት። በአቅራቢያ ያሉ ዘመዶች 'በትዳር የሚሆን ነው፣ ቤተሰብ ውስጥ ይቆይ' አሉ። የሃና ሆድ ቢጨነቅም በውስጧ 'እኔው አናድጄው ይሆን?' የሚል ድምጽ ይሰማታል።", "choices": [ { "text": "ለሰላም ብላ ዝም ማለት እና ዘግይታ በመግባቷ ራሷን መውቀስ።", "next": "end1" }, { "text": "ትንሽ ለመተንፈስ ወጣ ማለት፣ የሚያምኗትን ሰው ወይም 7711 ማነጋገር።", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "ድንገተኛ ቁጣ ባለበት ቦታ ራስን መውቀስ ብዙውን ጊዜ ጉዳቱን ለመቆጣጠር የምንጠቀምበት የመከላከያ ምላሽ ነው — ጥፋቱ የእኔ ከሆነ በሚቀጥለው ጊዜ አስተካክላለሁ ብለን ተስፋ ስለምናደርግ። ግን መምታት 'ማስተማር' አይደለም።", "facts": [ { "id": "MYTH-1", "text": "ባልሽ የመምታት መብት የለውም። ሕጉ ሚስትን መምታትን እንደ ወንጀል ይቆጥራል።", "source": "ሕገ መንግሥት አንቀጽ 16፣ 35፤ ወንጀል ሕግ አንቀጽ 564" }, { "id": "LAW-1", "text": "ባል ወይም ባልንጀራ ሚስትን ካቆሰለ፣ እንደ ማንኛውም ሰው ይቀጣል።", "source": "ወንጀል ሕግ 414/2004 አንቀጽ 555-560" }, { "id": "STAT-3", "text": "70% የኢትዮጵያ ሕዝብ ባል ሚስቱን ማስተማር እንደሚችል አይገባም ይላል።", "source": "Afrobarometer AD861 (2024)" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" },
+          "end2": { "psych": "ወጣ ብሎ መተንፈስ ሰውነት ከድንጋጤ እንዲረጋጋና አእምሮ በግልጽ እንዲያስብ ይረዳል። ማልቀስ ወይም መረበሽ ድክመት አይደለም፤ ድጋፍ መጠየቅም ቤተሰብን ማፍረስ ሳይሆን ራስን መጠበቅ ነው።", "facts": [ { "id": "MYTH-5", "text": "ቤተሰቡን የሚጎዳው ጥቃቱ ነው፣ መናገርሽ አይደለም። ስምሽን ሳትሰጢ 7711 መናገር ትችላለሽ።", "source": "UNFPA ላይ 7711 ሚስጥራዊነት" }, { "id": "LAW-2", "text": "ለትንሽ ጥቃት ሕጉ ቅሬታሽን ይጠይቃል፤ ጉዳትሽን በጤና ተቋም ማስመዝገብ በኋላ ለመዘገብ ይጠቅማል።", "source": "ወንጀል ሕግ አንቀጽ 556፣ 560" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" }
+        }
+      }
+    },
+    {
+      "id": "meklit",
+      "icon": "🛑",
+      "en": {
+        "title": "Meklit Says No",
+        "preview": "Her partner pressures her after she refuses.",
+        "screens": [
+          { "id": 1, "text": "Meklit is completely drained after a long day. When she gently says she doesn't want sex tonight, her partner presses her: 'We're married — saying no isn't really an option.' A heavy wave of guilt hits her chest.", "choices": [ { "text": "Hold her boundary calmly — 'My body is mine, I'm exhausted, I need rest.'", "next": "end1" }, { "text": "Give in just to end the tension, even though it leaves her feeling hollow and unsafe.", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "Many people feel a pang of guilt when setting a boundary — especially when conditioned to put others' comfort first. Guilt doesn't mean you're doing something wrong; it just means you're breaking an old habit.", "facts": [ { "id": "MYTH-2", "text": "Your body is yours. Marriage needs free and full consent, and you can say no at any time.", "source": "Family Code Arts. 6, 49, 50; Constitution Art. 34, 35" }, { "id": "MR-5", "text": "Pressuring after she says no is sexual coercion; she has the right to refuse at any time.", "source": "WHO; Family Code Art. 53(2)" } ], "help": "7711 (free, confidential) | Emergency: 991" },
+          "end2": { "psych": "Going along just to stop pressure — or being forced or threatened — often leaves a lingering numbness or disconnect from yourself.", "facts": [ { "id": "MR-1", "text": "Under the current Criminal Code, forced sex inside marriage isn't prosecuted as 'rape.'", "source": "Criminal Code Art. 620" }, { "id": "MR-2", "text": "But physical injury, threats, and coercion are still crimes.", "source": "Criminal Code Arts. 555–560, 564, 580, 582" }, { "id": "MR-3", "text": "If forced sex happens, go to a health facility or One-Stop Centre within 72 hours.", "source": "WHO guidance" } ], "help": "7711 (free, confidential) | Emergency: 991" }
+        }
       },
-      "s2b": {
-        "text": "TODO(AM): Her friend listens and believes her. She says there's a free, secret phone line.",
-        "choices": [{ "label": "TODO(AM): Find out more", "next": "end1" }]
+      "am": {
+        "title": "መቅደስ እምቢ ትላለች",
+        "preview": "የትዳር አጋሯ ለወሲብ ይጫናታል።",
+        "screens": [
+          { "id": 1, "text": "መቅደስ ረጅምና አድካሚ ቀን አሳልፋለች። 'ዛሬ ወሲብ አልፈልግም' ስትል የትዳር አጋሯ 'ተጋብተናል — እምቢ ማለት የሚሠራ ነገር አይደለም' እያለ ይጫናታል። በደረቷ ውስጥ ከባድ የጥፋተኝነት ስሜት ይሰማታል።", "choices": [ { "text": "በእርጋታ ድንበሯን ማስቀመጥ — 'ሰውነቴ የኔ ነው፣ ደክሞኛል፣ ማረፍ ያስፈልገኛል።'", "next": "end1" }, { "text": "ግፊቱ እንዲቆም ብቻ ባዶነትና አለመረጋጋት እየተሰማት መቀበል።", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "ድንበር ስናስቀምጥ የጥፋተኝነት ስሜት መሰማቱ የተለመደ ነው — በተለይ የሌላውን ምቾት ማስቀደም የተለመደ ሲሆን። የጥፋተኝነት ስሜት ማለት ስህተት እሠራለሁ ማለት አይደለም፤ አዲስ ድንበር እየለመድክ/ሽ መሆኑን ነው።", "facts": [ { "id": "MYTH-2", "text": "ሰውነትሽ ያንቺ ነው። ትዳር ማለት ያለፈቃድሽ በግድ መደረግ አለበት ማለት አይደለም።", "source": "የቤተሰብ ሕግ 213/2000 አንቀጽ 6፣ 49፣ 50" }, { "id": "MR-5", "text": "እምቢ ካልሽ በኋላ ጫና ማድረግ፣ ማስፈራራት ወይም ማስገደድ የወሲብ ግዴታ ነው።", "source": "WHO፤ የቤተሰብ ሕግ አንቀጽ 53(2)" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" },
+          "end2": { "psych": "ጫናን ለማስቆም ብቻ መስማማት ወይም በግድ/በዛቻ መፈጸም ከራስ ጋር መራራቅና መደንዘዝ ሊያስከትል ይችላል።", "facts": [ { "id": "MR-1", "text": "በአሁኑ የወንጀል ሕግ፣ በትዳር ውስጥ የሚፈጸም አስገድዶ መድፈር 'አስገድዶ መድፈር' ተብሎ አይከሰስም። ይህ ግን ጥቃት አይደለም ማለት አይደለም።", "source": "ወንጀል ሕግ 414/2004 አንቀጽ 620" }, { "id": "MR-2", "text": "ባል ኃይል፣ ማባበል ወይም ማስፈራራት ከተጠቀመ፣ ያ ጥቃት፣ ማስፈራራት ወይም ግዴታ ወንጀል ነው።", "source": "ወንጀል ሕግ አንቀጽ 555-560፣ 580፣ 582" }, { "id": "MR-3", "text": "በግድ ወሲብ ከተፈጸመብሽ በ72 ሰዓት ውስጥ ወደ ጤና ተቋም ሂጂ።", "source": "WHO መመሪያ" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" }
+        }
+      }
+    },
+    {
+      "id": "tsion",
+      "icon": "🎒",
+      "en": {
+        "title": "Tsion at 16",
+        "preview": "Her family wants her to drop out and marry.",
+        "screens": [
+          { "id": 1, "text": "Tsion is 16 and loves her classes. Her family announces she's leaving school next month to marry someone they chose 'for her own good.' Looking at her notebooks, she feels torn between her future and fear of her parents.", "choices": [ { "text": "Speak privately with a trusted teacher, counselor, or 7711 to learn her options.", "next": "end1" }, { "text": "Stay silent out of fear and accept whatever is decided.", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "Holding two opposite feelings at once — wanting your own future while fearing disappointing or angering family — is a deep emotional conflict, not a flaw. Reaching out to one safe adult or 7711 lowers the weight of carrying it alone.", "facts": [ { "id": "HTP-1", "text": "The legal marriage age is 18, and marriage without free consent is invalid.", "source": "Family Code Arts. 6, 7, 14; Criminal Code Art. 648" }, { "id": "MYTH-3", "text": "Your family cannot decide who you marry.", "source": "Family Code Arts. 6, 7, 14" } ], "help": "7711 (free, confidential) | Emergency: 991" },
+          "end2": { "psych": "Freezing or going quiet when facing authority figures is a very common stress response when you feel powerless. You don't have to carry everything by yourself, and talking confidentially doesn't force you into anything before you're ready.", "facts": [ { "id": "HTP-1", "text": "Marriage under 18 is illegal; a forced marriage is invalid.", "source": "Family Code Arts. 6, 7, 14" }, { "id": "MYTH-3", "text": "Family deciding your marriage is not allowed.", "source": "Family Code Arts. 6, 7, 14" } ], "help": "7711 (free, confidential) | Emergency: 991" }
+        }
       },
-      "end1": {
-        "text": "TODO(AM): Hanna learns she is not alone, and it is not her fault.",
-        "fact": "TODO(AM): A husband has no right to hit his wife. Ethiopian law treats it as a crime, and 70% of Ethiopians say it is never justified.",
-        "source": "MYTH-1, LAW-1, STAT-3",
-        "help": "7711"
+      "am": {
+        "title": "ጽዮን በ16 ዓመት",
+        "preview": "ቤተሰቦቿ ትምህርቷን አቋርጣ እንድትዳር ይፈልጋሉ።",
+        "screens": [
+          { "id": 1, "text": "ጽዮን የ16 ዓመት ተማሪ ነች፤ ትምህርቷንም ትወዳለች። ቤተሰቦቿ 'ለራስሽ ጥቅም ነው' በማለት በሚቀጥለው ወር ትምህርቷን አቋርጣ እንድትዳር ወሰኑ። ደብተሯን ስታይ በወደፊት ተስፋዋና ቤተሰቦቿን በመፍራት መካከል ትወዛወዛለች።", "choices": [ { "text": "የምታምነውን መምህር፣ አማካሪ ወይም 7711 በምስጢር በማነጋገር አማራጮችን መጠየቅ።", "next": "end1" }, { "text": "በፍርሃት ምክንያት ዝም ብላ የተወሰነውን ሁሉ መቀበል።", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "የራስን ህልም መያዝ እና በተመሳሳይ ጊዜ ቤተሰብን ማስከፋትን መፍራት ከባድ ውስጣዊ ግጭት ነው — የድክመት ምልክት አይደለም። አንድ የሚታመን ሰው ወይም 7711 ማማከር ብቻውን የመሸከምን ሸክም ያቀላል።", "facts": [ { "id": "HTP-1", "text": "ከ18 ዓመት በታች ጋብቻ በሕግ የተከለከለ ነው። ያለፈቃድ የሚደረግ ጋብቻ ባዶ ነው።", "source": "የቤተሰብ ሕግ አንቀጽ 6፣ 7፣ 14፤ ወንጀል ሕግ አንቀጽ 648" }, { "id": "MYTH-3", "text": "ቤተሰብሽ ማንን እንደምታገቢ መወሰን አይችልም።", "source": "የቤተሰብ ሕግ አንቀጽ 6፣ 7፣ 14" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" },
+          "end2": { "psych": "ከባድ ጫና ሲኖር ዝም ማለት ወይም መደንዘዝ ሰውነት ራሱን የሚከላከልበት የተለመደ ሁኔታ ነው። ብቻሽን ልትሸከሚው አይገባም፤ በምስጢር ማውራት መረጃ ለማግኘት ብቻም ይረዳል።", "facts": [ { "id": "HTP-1", "text": "ከ18 ዓመት በታች ጋብቻ በሕግ የተከለከለ ነው።", "source": "የቤተሰብ ሕግ አንቀጽ 6፣ 7፣ 14" }, { "id": "MYTH-3", "text": "ቤተሰብሽ ማንን እንደምታገቢ ወይም እንደምትቆረጥ መወሰን አይችልም። ይህ ወንጀል ነው።", "source": "የቤተሰብ ሕግ አንቀጽ 6፣ 7፣ 14፤ ወንጀል ሕግ አንቀጽ 565-570" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" }
+        }
+      }
+    },
+    {
+      "id": "selam",
+      "icon": "📱",
+      "en": {
+        "title": "Selam's Phone",
+        "preview": "Her partner checks her chats and threatens to share photos.",
+        "screens": [
+          { "id": 1, "text": "Selam's partner demands her phone unlocks and reads her chats. Soon after, a threatening message arrives: pay or obey, or private photos will be shared. Her heart races and her hands feel sweaty.", "choices": [ { "text": "Save evidence (screenshots, dates, account info) somewhere safe, report the account, and call 7711.", "next": "end1" }, { "text": "Send money or another photo in hopes the threat stops right away.", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "A racing heart and sweaty palms are your body's threat alarm going off — normal chemistry under stress, not panic you caused. Documenting facts safely gives your mind back a sense of structure and control.", "facts": [ { "id": "DIG-1", "text": "Don't pay or send more; screenshot the threats, report the account, call 7711.", "source": "UN Women; BRUH-Enat" }, { "id": "DIG-2", "text": "Change passwords from a safe device; sudden changes can make an abuser suspicious.", "source": "BRUH-Enat Safe by Design" } ], "help": "7711 (free, confidential) | Emergency: 991" },
+          "end2": { "psych": "When fear spikes, we look for the fastest button to make the danger go away — which is why paying feels tempting. Unfortunately, paying usually invites more demands rather than ending it, and you are never to blame for digital abuse or sextortion.", "facts": [ { "id": "DEF-3", "text": "Technology-facilitated violence includes sextortion and sharing intimate images without consent.", "source": "UN Women (2024)" }, { "id": "DIG-1", "text": "Paying often doesn't stop the threats.", "source": "BRUH-Enat" } ], "help": "7711 (free, confidential) | Emergency: 991" }
+        }
+      },
+      "am": {
+        "title": "ሰላም እና ስልኳ",
+        "preview": "የግል ምስሏን እያስፈራራት ይቆጣጠራታል።",
+        "screens": [
+          { "id": 1, "text": "ሰላም ስልኳን እንድትከፍትና መልዕክቶቿን እንድታሳይ ጫና ይደረግባታል። ከዚያ ብዙም ሳይቆይ 'ገንዘብ ካልሰጠሽ ወይም ያልኩትን ካላደረግሽ የግል ምስልሽን አሰራጫለሁ' የሚል ማስፈራሪያ ደረሳት። ልቧ በፍጥነት ይመታል።", "choices": [ { "text": "ማስረጃ (screenshot፣ ቀን፣ አካውንት) ጠንቃቃ ቦታ መያዝ፣ አካውንቱን ሪፖርት ማድረግ እና 7711 መደወል።", "next": "end1" }, { "text": "ማስፈራሪያው ወዲያው እንዲቆም በማሰብ ገንዘብ ወይም ተጨማሪ ምስል መላክ።", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "ልብ በፍጥነት መምታት ሰውነት አደጋ እንዳለ ሲያስጠነቅቅ የሚፈጠር ተፈጥሯዊ ምላሽ ነው። ማስረጃን በጥንቃቄ መያዝ አእምሮ በሁኔታው ላይ ትንሽ ቁጥጥር እንዲሰማው ያግዛል።", "facts": [ { "id": "DIG-1", "text": "ገንዘብ አትላኪ ወይም ተጨማሪ ምስል አትላኪ፤ ማስፈራሪያውን screenshot አድርጊ፣ አካውንቱን ሪፖርት አድርጊ፣ 7711 ደውሊ።", "source": "UN Women፤ BRUH-Enat" }, { "id": "DIG-2", "text": "የይለፍ ቃል ከሌላ ደህንነቱ በተጠበቀ መሣሪያ ቀይሪ፤ ድንገት መቀየር ተቆጣጣሪውን ሊያስጨንቅ ይችላል።", "source": "BRUH-Enat Safe by Design" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" },
+          "end2": { "psych": "ፍርሃት ሲጨምር ጭንቀቱን በፍጥነት የሚያስቆም መንገድ መፈለግ የተለመደ ነው። ግን ገንዘብ መላክ ብዙውን ጊዜ ማስፈራሪያውን አያቆመውም፣ እና የዲጂታል ጥቃት ፈጽሞ የአንቺ ጥፋት አይደለም።", "facts": [ { "id": "DEF-3", "text": "በቴክኖሎጂ የሚደረስ ጥቃት፦ ማስፈራራት፣ የግል ምስል ማሰራጨት፣ sextortion፣ መከታተል።", "source": "UN Women (2024)" }, { "id": "DIG-1", "text": "ገንዘብ መክፈል ብዙውን ጊዜ ማስፈራሪያውን አያቆመውም።", "source": "BRUH-Enat" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" }
+        }
+      }
+    },
+    {
+      "id": "tigist",
+      "icon": "💰",
+      "en": {
+        "title": "Tigist's Paycheck",
+        "preview": "Her partner takes her salary and controls the home.",
+        "screens": [
+          { "id": 1, "text": "Tigist earns her own salary, yet her partner takes the money and says, 'I manage the money, and the house is in my name anyway.' Even buying basic items makes her hesitate and ask permission.", "choices": [ { "text": "Get free legal information from EWLA or 7711 about her rights over earnings, property, and divorce.", "next": "end1" }, { "text": "Tell herself 'it's easier not to argue' and ignore the control.", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "Economic control slowly shrinks a person's confidence to make everyday choices — so learning the facts is a real way to reclaim clarity.", "facts": [ { "id": "FAM-1", "text": "Property acquired during marriage is common property even if registered in one spouse's name.", "source": "Family Code Arts. 62–68" }, { "id": "FAM-3", "text": "Either spouse can ask for divorce; the court can order who leaves the home.", "source": "Family Code Arts. 81, 82, 90" } ], "help": "7711 (free, confidential) | Emergency: 991" },
+          "end2": { "psych": "Avoiding conflict is often a smart short-term way to keep things calm, even when it wears you down over time.", "facts": [ { "id": "DEF-2", "text": "Controlling money or blocking work or study is a form of economic abuse.", "source": "UN Women Ethiopia; BRUH-Enat" }, { "id": "FAM-1", "text": "Each spouse can manage their own personal earnings.", "source": "Family Code Arts. 62–64" } ], "help": "7711 (free, confidential) | Emergency: 991" }
+        }
+      },
+      "am": {
+        "title": "ትዕግሥት እና ገንዘቧ",
+        "preview": "የትዳር አጋሯ ደመወዟን ይቆጣጠራል።",
+        "screens": [
+          { "id": 1, "text": "ትዕግሥት ደመወዟን ስትቀበል የትዳር አጋሯ 'ገንዘቡን እኔ ነው የማስተዳድረው፣ ቤቱም በስሜ ነው' ይላታል። ቀላል ነገር ለመግዛት እንኳ ፈቃድ መጠየቅ ሲኖርባት ታመነታለች።", "choices": [ { "text": "ስለ ገቢ፣ ንብረት እና ፍቺ ሕጋዊ መብቷ ከEWLA ወይም ከ7711 ነፃ የሕግ መረጃ ማግኘት።", "next": "end1" }, { "text": "'ከመጨቃጨቅ ዝም ማለት ይቀላል' ብላ ቁጥጥሩን ችላ ማለት።", "next": "end2" } ] }
+        ],
+        "endings": {
+          "end1": { "psych": "የገንዘብ ቁጥጥር ቀስ በቀስ በራስ የመወሰን በራስ መተማመንን ሊቀንስ ይችላል — ስለዚህ እውነተኛ መረጃ ማወቅ ግልጽነትን ይመልሳል።", "facts": [ { "id": "FAM-1", "text": "በጋብቻ ጊዜ የተፈራ ንብረት በአንዱ ስም ብቻ ቢመዘገብም የጋራ ንብረት ነው።", "source": "የቤተሰብ ሕግ አንቀጽ 62-68" }, { "id": "FAM-3", "text": "ሁለቱም ፍቺ መጠየቅ ይችላሉ፤ ፍርድ ቤቱ ማን ከቤት እንደሚወጣ ሊወስን ይችላል።", "source": "የቤተሰብ ሕግ አንቀጽ 81፣ 82፣ 90" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" },
+          "end2": { "psych": "ግጭትን ማስወገድ ለጊዜው ሁኔታውን ለማረጋጋት ቢረዳም፣ ረጅም ጊዜ ሲቆይ ሊያደክም ይችላል።", "facts": [ { "id": "DEF-2", "text": "ገንዘብ መውሰድ፣ መቆጣጠር ወይም መሥራት/መማር መከልከል የኢኮኖሚ ጥቃት አካል ነው።", "source": "UN Women Ethiopia፤ BRUH-Enat" }, { "id": "FAM-1", "text": "እያንዳንዱ የትዳር አጋር የግል ገቢውን ማስተዳደር ይችላል።", "source": "የቤተሰብ ሕግ አንቀጽ 62-64" } ], "help": "7711 (ነፃ፣ ሚስጥራዊ) | አስቸኳይ: 991" }
+        }
       }
     }
+  ],
+  "help": {
+    "en": { "title": "What to Do?", "subtitle": "In emergencies and know your rights.", "emergency": [ { "number": "7711", "label": "GBV Support Line", "desc": "Free, confidential — 24 hours" }, { "number": "991", "label": "Police", "desc": "If you are in danger now" } ], "steps": [ { "icon": "⚖️", "title": "Free Legal Advice", "text": "Ethiopian Women Lawyers Association (EWLA): +251 11 550 8394" }, { "icon": "🛡️", "title": "Prioritize Safety", "text": "• Call a trusted friend or support line.\n• Keep records (screenshots) safely.\n• Plan quietly if considering leaving." } ] },
+    "am": { "title": "ምን ማድረግ ይቻላል?", "subtitle": "በአስቸኳይ ጊዜ እና በሕግ መብትሽ።", "emergency": [ { "number": "7711", "label": "ነፃ የጥቃት መስመር", "desc": "ነፃ፣ ሚስጥራዊ — 24 ሰዓት" }, { "number": "991", "label": "ፖሊስ", "desc": "አሁን አደጋ ላይ ከሆንሽ" } ], "steps": [ { "icon": "⚖️", "title": "ነፃ የሕግ ድጋፍ", "text": "የኢትዮጵያ ሴቶች ጠበቆች ማኅበር (EWLA): +251 11 550 8394" }, { "icon": "🛡️", "title": "ደህንነትሽን አስቀድሚ", "text": "• የቅርብ ጓደኛ ወይም የድጋፍ መስመር ደውል።\n• ማስረጃን (screenshot) በጥንቃቄ አቀምጢ።\n• ለመውጣት ካሰብሽ በጸጥታ አቀድሽ።" } ] }
   }
-]
+}

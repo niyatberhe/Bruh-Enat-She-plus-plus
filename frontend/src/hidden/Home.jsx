@@ -1,22 +1,51 @@
-// OWNER: Person 3. WORKING STUB: list stories + Ask button + consent note. Restyle freely.
-import stories from "../data/stories.json";
-import "./Home.css";
+import { useState } from 'react'
+import storiesData from '../data/stories.json'
+import Story from './Story'
+import './Home.css'
 
-export default function Home({ go }) {
+export default function Home({ lang, onAsk }) {
+  const [selectedStory, setSelectedStory] = useState(null)
+
+  if (selectedStory) {
+    return <Story story={selectedStory} lang={lang} onBack={() => setSelectedStory(null)} />
+  }
+
+  const t = {
+    en: { title: 'What would you do?', sub: 'Read short stories, make choices, learn the red flags.', privacy: 'Nothing is saved · No history', ask: 'Ask' },
+    am: { title: 'አንቺ ብትሆኚ ምን ታደርጊ ነበር?', sub: 'አጭር ታሪኮች አንብቢ፣ ምርጫሽን አድርጊ፣ የአደጋ ምልክቶችን ተማሪ።', privacy: 'ምንም አይቀመጥም · ምንም ታሪክ የለም', ask: 'ጠይቅ' }
+  }[lang]
+
   return (
-    <main className="home">
-      <h1>ሰላም 👋</h1>
-      <p className="home-note">
-        ይህ መተግበሪያ ምንም ነገር አያስቀምጥም። ✕ ን ከተጫንሽ ወዲያው ይዘጋል።
-        <br /><small>Nothing is saved. Tap ✕ any time to leave instantly.</small>
-      </p>
-      <h2>ተማሪ · Learn</h2>
-      {stories.map((s) => (
-        <button key={s.id} className="home-card" onClick={() => go("story", { storyId: s.id })}>{s.title}</button>
-      ))}
-      <h2>ጠይቂ · Ask</h2>
-      <button className="home-card ask" onClick={() => go("ask")}>ጥያቄ ጠይቂ · Ask a question</button>
-      <p className="home-help">አደጋ ላይ ከሆንሽ: <a href="tel:991">991</a> · ድጋፍ: <a href="tel:7711">7711</a></p>
-    </main>
-  );
+    <div className="home">
+      <header className="home-header">
+        <h1 className="home-title">{t.title}</h1>
+        <p className="home-subtitle">{t.sub}</p>
+      </header>
+
+      <div className="stories-grid">
+        {storiesData.stories.map((story) => {
+          const content = story[lang] || story.en
+          return (
+            <button
+              key={story.id}
+              className="story-card"
+              onClick={() => setSelectedStory(story)}
+            >
+              <div className="story-icon">{story.icon}</div>
+              <div className="story-info">
+                <h2 className="story-card-title">{content.title}</h2>
+                <p className="story-card-preview">{content.preview}</p>
+              </div>
+              <div className="story-chevron" aria-hidden>›</div>
+            </button>
+          )
+        })}
+      </div>
+
+      <footer className="home-footer">
+        <p className="privacy-note">{t.privacy}</p>
+        <button className="ask-button" onClick={onAsk}>{t.ask}</button>
+      </footer>
+    </div>
+  )
 }
