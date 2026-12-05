@@ -1,3 +1,27 @@
 /* OWNER: Person 1 */
-.quick-exit { position: fixed; top: 12px; right: 12px; z-index: 999; width: 44px; height: 44px;
-  border-radius: 50%; border: none; background: var(--ink, #222); color: #fff; font-size: 20px; }
+.quick-exit {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  touch-action: manipulation;
+}
+.quick-exit:focus-visible {
+  outline: 2px solid var(--accent, #2f5d8a);
+  outline-offset: 2px;
+}
+.quick-exit-x { font-size: 16px; line-height: 1; font-weight: 700; }
+.quick-exit-label { font-size: 10px; line-height: 1; font-weight: 600; }

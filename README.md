@@ -1,4 +1,4 @@
-# Date Converter
+# Awde/ዐውደ
 
 Hackathon MVP. A working Ethiopian ↔ Gregorian date converter.
 
