@@ -6,8 +6,27 @@ import "./Converter.css";
 
 export default function Converter({ onUnlock }) {
   const [dir, setDir] = useState("e2g"); // e2g | g2e
-  const [y, setY] = useState(""), [m, setM] = useState(1), [d, setD] = useState("");
+  const [today] = useState(() => {
+    const date = new Date();
+    const greg = { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate() };
+    return { greg, eth: gregToEth(greg.y, greg.m, greg.d), weekday: date.getDay() };
+  });
+  const initialDate = today.eth;
+  const [y, setY] = useState(String(initialDate.y)), [m, setM] = useState(initialDate.m), [d, setD] = useState(String(initialDate.d));
   const [result, setResult] = useState("");
+
+  const amharicWeekdays = ["እሑድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ"];
+  const englishWeekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const englishMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function changeDirection(nextDir) {
+    setDir(nextDir);
+    setResult("");
+    const date = nextDir === "e2g" ? today.eth : today.greg;
+    setY(String(date.y));
+    setM(date.m);
+    setD(String(date.d));
+  }
 
   function convert(e) {
     e.preventDefault();
@@ -27,14 +46,21 @@ export default function Converter({ onUnlock }) {
   }
 
   const months = dir === "e2g" ? ETH_MONTHS.map((x) => `${x[0]} · ${x[1]}`)
-    : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    : englishMonths;
 
   return (
     <main className="conv">
       <h1>Awde/ዐውደ</h1>
+      <section className="conv-today" aria-label="Today's date">
+        <h2>Today</h2>
+        <p>
+          {amharicWeekdays[today.weekday]} · {ETH_MONTHS[today.eth.m - 1][0]} {today.eth.d}, {today.eth.y} ዓ.ም.
+          {" · "}{englishWeekdays[today.weekday]} {today.greg.d} {englishMonths[today.greg.m - 1]} {today.greg.y}
+        </p>
+      </section>
       <div className="conv-tabs">
-        <button className={dir === "e2g" ? "on" : ""} onClick={() => { setDir("e2g"); setResult(""); }}>ኢትዮጵያ → Gregorian</button>
-        <button className={dir === "g2e" ? "on" : ""} onClick={() => { setDir("g2e"); setResult(""); }}>Gregorian → ኢትዮጵያ</button>
+        <button className={dir === "e2g" ? "on" : ""} onClick={() => changeDirection("e2g")}>ኢትዮጵያ → Gregorian</button>
+        <button className={dir === "g2e" ? "on" : ""} onClick={() => changeDirection("g2e")}>Gregorian → ኢትዮጵያ</button>
       </div>
       <form onSubmit={convert} className="conv-form" autoComplete="off">
         <input inputMode="numeric" autoComplete="off" placeholder="Day" value={d} onChange={(e) => setD(e.target.value)} />

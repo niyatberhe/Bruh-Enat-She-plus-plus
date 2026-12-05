@@ -1,6 +1,9 @@
 /* OWNER: Person 1 */
 .conv { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
 .conv h1 { font-size: 1.4rem; } .conv h1 small { display: block; font-size: .9rem; opacity: .6; }
+.conv-today { margin: 16px 0; padding: 16px; border-radius: 12px; background: #f2f6fa; }
+.conv-today h2 { margin: 0 0 8px; font-size: 1rem; }
+.conv-today p { margin: 0; line-height: 1.6; }
 .conv-tabs { display: flex; gap: 8px; margin: 16px 0; }
 .conv-tabs button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #ccc; background: #fff; }
 .conv-tabs .on { background: #2f5d8a; color: #fff; border-color: #2f5d8a; }
