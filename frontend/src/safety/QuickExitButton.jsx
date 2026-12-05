@@ -2,5 +2,10 @@
 import { quickExit } from "./quickExit.js";
 import "./QuickExitButton.css";
 export default function QuickExitButton() {
-  return <button className="quick-exit" onClick={quickExit} aria-label="Close">✕</button>;
+  return (
+    <button type="button" className="quick-exit" onClick={quickExit} aria-label="ውጣ · Close">
+      <span className="quick-exit-x" aria-hidden="true">✕</span>
+      <span className="quick-exit-label">ውጣ</span>
+    </button>
+  );
 }
