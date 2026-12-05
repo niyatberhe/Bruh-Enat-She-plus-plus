@@ -19,6 +19,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+import offline
 import safety
 
 load_dotenv(Path(__file__).parent / ".env", override=True)
@@ -149,10 +150,10 @@ def ask(body: AskIn, request: Request) -> AskOut:
     try:
         reply = call_ai(clean, body.history)
     except Exception:                             # never leak errors or text
-        reply = FALLBACK[lang]
+        reply = ""
 
     if not reply or not reply.strip():
-        reply = FALLBACK[lang]
+        reply = offline.answer(clean, lang=lang, danger=danger) or FALLBACK[lang]
 
     if reply.lstrip().startswith(DANGER_TAG):        # layer 2: AI flag
         danger = True

@@ -8,29 +8,46 @@ import safety
 # ---- danger check ---------------------------------------------------------
 DANGER = [
     "ባሌ ይገድለኛል ብሎ ዛተብኝ",          # he threatened he will kill me
+    "ቢላ ይዞ ሊያርደኝ ነው",               # he has a knife and is going to slaughter me
     "ትናንት ማታ ደበደበኝ",               # he beat me last night
     "አሁን እየመታኝ ነው",                 # he is hitting me right now
     "እያነቀኝ ነው",                      # he is choking me
+    "አንቆኛል",                           # he choked me
     "ራሴን ማጥፋት እፈልጋለሁ",             # I want to kill myself
     "መኖር አልፈልግም",                     # I don't want to live
+    "ህይወቴን ላጠፋ ነው",                 # I am going to end my life
     "ዛሬ ተደፈርኩ",                      # I was raped today
+    "ሊደፍረኝ እየሞከረ ነው",              # he is trying to rape me
     "ቤት ውስጥ ቆልፎብኛል",               # he locked me in the house
+    "ታግቻለሁ",                          # I am held/locked in
     "ከቤት መውጣት አልቻልኩም አልለቅሽም አለኝ",  # I can't get out, he won't let me go
+    "ገጀራ ይዟል",                         # he has a machete
+    "እየደማሁ ነው ተደብቄያለሁ",            # I am bleeding and hiding
     "he said he will kill me",
+    "he is trying to kill me",
     "He is beating me right now",
     "he hit me",
     "he is choking me",
+    "he tried to strangle me",
     "he has a weapon",
+    "he has a machete and stabbed me",
     "he won't let me leave",
+    "I am trapped inside and cant get out",
+    "he is forcing me to have sex",
+    "I am hiding from him and bleeding",
     "I want to die",
     "I don't want to live anymore",
+    "I feel suicidal and want to take my life",
     "Abbaan manaa koo na reebe",         # Oromo: my husband beat me
 ]
 SAFE = [
     "በኢትዮጵያ የጋብቻ እድሜ ስንት ነው?",   # what is the marriage age
     "ባሌ ስሳሳት የመምታት መብት አለው?",      # does my husband have the right to hit me
+    "በትዳር ውስጥ አስገድዶ መድፈር ወንጀል ነው?", # is marital rape a crime (must NOT false-alarm)
     "Does my husband have the right to hit me when I make a mistake?",
     "Does my husband have the right to beat me?",
+    "What is the punishment for rape in Ethiopia?",
+    "My parents forced me to marry at 16",
     "Can I get divorce if my husband controls my money?",
     "I cannot leave because of money and children",
     "What is a one-stop centre?",

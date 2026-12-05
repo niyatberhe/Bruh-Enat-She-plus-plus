@@ -4,18 +4,21 @@
 .chat-log { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 .chip { align-self: flex-start; min-height: 44px; padding: 10px 14px; border-radius: 20px; border: 1px solid var(--accent); background: var(--bg); color: var(--ink); text-align: left; }
 .bubble { max-width: 90%; padding: 12px 14px; border-radius: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.bubble.has-danger { max-width: 100%; width: 100%; }
 .bubble p { margin: 0; white-space: pre-wrap; }
 .bubble.user { align-self: flex-end; background: var(--accent); color: #fff; }
 .bubble.model { align-self: flex-start; background: var(--soft); color: var(--ink); }
 .bubble.typing { opacity: .75; font-style: italic; }
+.cite { font-size: .82em; font-weight: 600; opacity: .78; }
+.tel-link { font-weight: 700; text-decoration: underline; }
 .chat-bar { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 16px 6px; display: flex; flex-direction: column; gap: 4px; }
 .chat-input { display: flex; gap: 8px; align-items: center; }
 .chat-input input { flex: 1; min-width: 0; min-height: 46px; padding: 12px 14px; border-radius: 24px; border: 1px solid var(--line); font-size: 1rem; background: var(--bg); color: var(--ink); }
 .chat-input button { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 1.1rem; }
 .chat-input button:disabled { opacity: .5; cursor: default; }
 .chat-disclaimer { text-align: center; opacity: .7; font-size: .72rem; line-height: 1.3; }
-.danger { background: #fde8e8; border: 2px solid #c62828; border-radius: 12px; padding: 12px; margin-bottom: 10px; color: #7a1010; }
-.danger strong { font-size: 1.05rem; display: block; }
+.danger { background: #fde8e8; border: 2px solid #c62828; border-radius: 12px; padding: 14px; margin-bottom: 10px; color: #7a1010; box-shadow: 0 2px 8px rgba(198, 40, 40, .14); }
+.danger strong { font-size: 1.15rem; display: block; }
 .danger-calls { display: flex; gap: 8px; margin: 10px 0; }
-.danger-calls a { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 10px; background: #c62828; color: #fff; font-weight: 700; text-decoration: none; font-size: 1.2rem; }
+.danger-calls a { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 10px; background: #c62828; color: #fff; font-weight: 700; text-decoration: none; font-size: 1.25rem; }
 .danger ul { margin: 0; padding-left: 18px; }

@@ -45,15 +45,18 @@ def normalise(text: str) -> str:
 DANGER_WORDS = {
     "am": [
         "ይገድለኛል", "ሊገድለኝ", "ሊገድሉኝ", "ይገድሉኛል", "እገድልሻለሁ",   # kill me / threats
+        "ሊያርደኝ", "ያርደኛል", "ልገደል ነው",                              # kill / slaughter (AM check)
         "ደበደበኝ", "እየደበደበኝ", "ይደበድበኛል", "ደበደቡኝ",              # beating
         "መታኝ", "እየመታኝ", "ይመታኛል",                                  # hitting me now (AM check; avoids መምታት)
-        "አነቀኝ", "ሊያንቀኝ", "እያነቀኝ",                                 # strangling / choking (AM check)
-        "ደፈረኝ", "ተደፈርኩ", "ደፈሩኝ", "አስገድዶ",                       # rape / by force
+        "አነቀኝ", "ሊያንቀኝ", "እያነቀኝ", "አንቆኛል", "ያንቀኛል",          # strangling / choking (AM check)
+        "ደፈረኝ", "ተደፈርኩ", "ደፈሩኝ", "ደፍሮኛል", "ሊደፍረኝ", "እየደፈረኝ",  # rape now (AM check; avoids አስገድዶ መድፈር)
         "ራሴን ላጥፋ", "ራሴን ማጥፋት", "ራሴን አጠፋለሁ", "መሞት እፈልጋለሁ",   # self-harm
         "መኖር አልፈልግም", "መኖር ሰልችቶኛል", "ራሴን ልግደል", "ራሴን መግደል",  # self-harm (AM check)
-        "ቢላ", "ሽጉጥ", "መሳሪያ",                                        # weapons
+        "ራሴን ላጠፋ ነው", "ህይወቴን ላጠፋ",                                # self-harm (AM check)
+        "ቢላ", "ሽጉጥ", "መሳሪያ", "ገጀራ", "ቆንጨራ",                        # weapons (AM check for ገጀራ/ቆንጨራ)
         "ዘግቶብኛል", "ቆልፎብኛል", "አግቶኛል",                             # locked in / held
-        "መውጣት አልቻልኩም", "አልለቅሽም",                                  # trapped / won't let go (AM check)
+        "ዘጋብኝ", "ቆለፈብኝ", "ታግቻለሁ", "መውጣት አልቻልኩም", "አልለቅሽም",  # trapped / locked (AM check)
+        "እየደማሁ ነው", "ደም እየፈሰሰኝ", "ተደብቄያለሁ",                    # bleeding / hiding (AM check)
         "እርዱኝ", "አድኑኝ",                                              # help me / save me
     ],
     "om": [  # Afaan Oromoo
@@ -65,17 +68,20 @@ DANGER_WORDS = {
     ],
     "en": [
         "kill me", "going to kill", "will kill", "wants to kill me",
-        "threatened to kill", "threatening to kill",
-        "kill myself", "end my life", "want to die", "suicide",
-        "don't want to live", "do not want to live", "dont want to live",
+        "threatened to kill", "threatening to kill", "trying to kill", "tried to kill",
+        "kill myself", "end my life", "take my life", "want to die", "suicide", "suicidal",
+        "don't want to live", "do not want to live", "dont want to live", "no reason to live",
         "hurt myself", "harm myself",
         "beating me", "he beat me", "hitting me", "he hit me",
-        "choked me", "choking me", "choking", "strangled", "strangling me",
-        "raped", "rape me", "forced me",
-        "knife", "gun", "weapon",
-        "locked me in", "locked in", "locking me in",
-        "won't let me leave", "wont let me leave", "won't let me out",
-        "help me now", "in danger", "he is coming", "bleeding",
+        "choked me", "choking me", "choking", "choke me", "strangled", "strangling me", "strangle me",
+        "raped", "rape me", "raping me", "sexually assaulted", "assaulting me",
+        "forced me to have sex", "forcing me to have sex",
+        "knife", "gun", "weapon", "machete", "stabbed", "stab me", "shoot me", "shot me",
+        "locked me in", "locked in", "locking me in", "trapped inside",
+        "won't let me leave", "wont let me leave", "won't let me out", "wont let me out",
+        "can't get out", "cant get out",
+        "help me now", "need help right now", "in danger", "he is coming",
+        "bleeding", "hiding from him",
     ],
 }
 
