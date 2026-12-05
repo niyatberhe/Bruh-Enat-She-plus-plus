@@ -28,7 +28,7 @@ export default function Converter({ onUnlock }) {
 
   return (
     <main className="conv">
-      <h1>የቀን መቀየሪያ <small>Date Converter</small></h1>
+      <h1>Awde/ዐውደ</h1>
       <div className="conv-tabs">
         <button className={dir === "e2g" ? "on" : ""} onClick={() => { setDir("e2g"); setResult(""); }}>ኢትዮጵያ → Gregorian</button>
         <button className={dir === "g2e" ? "on" : ""} onClick={() => { setDir("g2e"); setResult(""); }}>Gregorian → ኢትዮጵያ</button>
