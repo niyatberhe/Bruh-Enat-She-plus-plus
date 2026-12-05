@@ -5,12 +5,17 @@
 import { useEffect, useState } from "react";
 import Converter from "./calendar/Converter.jsx";
 import HiddenApp from "./hidden/HiddenApp.jsx";
-import { onWipe } from "./safety/bus.js";
+import { onWipe, wipe } from "./safety/bus.js";
 import { startAutoLock } from "./safety/autoLock.js";
 
 export default function App() {
   const [mode, setMode] = useState("calendar");
   useEffect(() => onWipe(() => setMode("calendar")), []);
   useEffect(() => startAutoLock(), []);
+  useEffect(() => {
+    const handlePopState = () => wipe();
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
   return mode === "calendar" ? <Converter onUnlock={() => setMode("hidden")} /> : <HiddenApp />;
 }
