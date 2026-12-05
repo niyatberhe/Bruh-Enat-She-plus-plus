@@ -1,0 +1,7 @@
+/* OWNER: Person 3. Global colours/type. Other people use these variables, they don't edit this file. */
+:root { --ink: #1f2933; --accent: #2f5d8a; --soft: #eef3f8; --line: #d5dde5; --bg: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans Ethiopic", "Nyala", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { cursor: pointer; font: inherit; }
+a { color: var(--accent); }

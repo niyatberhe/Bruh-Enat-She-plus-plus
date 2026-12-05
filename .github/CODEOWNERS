@@ -1,0 +1,25 @@
+# Who owns what. Edit only your own files; ask the owner for anything else.
+# Replace the @handles with real GitHub usernames (@repo-owner = Niyat).
+/frontend/src/App.jsx             @repo-owner
+/frontend/src/main.jsx            @repo-owner
+/frontend/package.json            @repo-owner
+/frontend/package-lock.json       @repo-owner
+/frontend/vite.config.js          @repo-owner
+/frontend/index.html              @repo-owner
+/frontend/public/                 @person1
+/frontend/src/calendar/           @person1
+/frontend/src/safety/             @person1
+/backend/                         @person2
+/frontend/src/hidden/Chat.jsx     @person2
+/frontend/src/hidden/Chat.css     @person2
+/frontend/src/hidden/DangerCard.jsx @person2
+/frontend/src/hidden/api.js       @person2
+/frontend/src/hidden/HiddenApp.jsx @person3
+/frontend/src/hidden/Home.*       @person3
+/frontend/src/hidden/Story.*      @person3
+/frontend/src/data/               @person3
+/frontend/src/styles/             @person3
+/docs/                            @person4
+/.github/ @repo-owner
+/README.md @repo-owner
+/docs/CONTRACTS.md @repo-owner

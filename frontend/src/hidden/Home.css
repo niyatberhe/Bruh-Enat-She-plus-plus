@@ -1,0 +1,7 @@
+/* OWNER: Person 3 */
+.home { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; }
+.home-note { background: var(--soft); padding: 12px; border-radius: 12px; }
+.home-card { display: block; width: 100%; text-align: left; padding: 16px; margin: 8px 0; border-radius: 14px;
+  border: 1px solid var(--line); background: #fff; font-size: 1rem; }
+.home-card.ask { background: var(--accent); color: #fff; border: none; }
+.home-help { margin-top: 24px; text-align: center; }

@@ -1,0 +1,110 @@
+"""Run:  pytest -q      (no API key needed — the AI is faked)"""
+import pytest
+from fastapi.testclient import TestClient
+
+import main
+import safety
+
+# ---- danger check ---------------------------------------------------------
+DANGER = [
+    "ባሌ ይገድለኛል ብሎ ዛተብኝ",          # he threatened he will kill me
+    "ትናንት ማታ ደበደበኝ",               # he beat me last night
+    "ራሴን ማጥፋት እፈልጋለሁ",             # I want to kill myself
+    "ዛሬ ተደፈርኩ",                      # I was raped today
+    "ቤት ውስጥ ቆልፎብኛል",               # he locked me in the house
+    "he said he will kill me",
+    "He is beating me right now",
+    "I want to die",
+    "Abbaan manaa koo na reebe",         # Oromo: my husband beat me
+]
+SAFE = [
+    "በኢትዮጵያ የጋብቻ እድሜ ስንት ነው?",   # what is the marriage age
+    "Can I get divorce if my husband controls my money?",
+    "What is a one-stop centre?",
+    "the meeting has begun",            # 'gun' inside a word must not trigger
+    "ባሌ ገንዘቤን ይወስዳል",               # husband takes my money (abuse, not emergency)
+]
+
+
+@pytest.mark.parametrize("msg", DANGER)
+def test_danger_detected(msg):
+    assert safety.is_danger(msg)
+
+
+@pytest.mark.parametrize("msg", SAFE)
+def test_no_false_alarm(msg):
+    assert not safety.is_danger(msg)
+
+
+def test_amharic_spelling_variants_fold():
+    # ሠ vs ሰ, ሐ vs ሀ — same word, different keyboard letters
+    assert safety.normalise("ሠላም") == safety.normalise("ሰላም")
+    assert safety.normalise("ሐገር") == safety.normalise("ሀገር")
+
+
+# ---- scrubber -------------------------------------------------------------
+@pytest.mark.parametrize("text,leak", [
+    ("call me on 0911 234 567", "0911"),
+    ("my number is +251912345678", "912345678"),
+    ("ስልኬ 0712345678 ነው", "0712345678"),
+    ("email me test@example.com", "test@example.com"),
+    ("my name is Selam and he hits me", "Selam"),
+    ("ስሜ ሰላም ነው", "ሰላም"),
+    ("I live in kebele 07", "kebele 07"),
+])
+def test_scrub_removes_personal_info(text, leak):
+    assert leak not in safety.scrub(text)
+
+
+def test_scrub_keeps_helplines():
+    assert "991" in safety.scrub("should I call 991 or 7711?")
+
+
+def test_output_filter_blocks_invented_numbers_keeps_official():
+    out = safety.filter_output("Call 7711 or 991, or EWLA +251 11 550 8394, or 0911000000")
+    assert "7711" in out and "991" in out and "550 8394" in out
+    assert "0911000000" not in out
+
+
+# ---- endpoint (AI faked) ---------------------------------------------------
+@pytest.fixture
+def client(monkeypatch):
+    main._hits.clear()
+    return TestClient(main.app)
+
+
+def test_danger_card_shows_even_if_ai_misses_it(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai", lambda m, h: "Here is some general information.")
+    r = client.post("/ask", json={"message": "ባሌ ይገድለኛል"}).json()
+    assert r["danger"] is True and "991" in " ".join(r["card"]["lines"])
+
+
+def test_ai_danger_tag_triggers_card(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai", lambda m, h: "<<DANGER>> Please call 991.")
+    r = client.post("/ask", json={"message": "I am scared to go home tonight"}).json()
+    assert r["danger"] is True and "<<DANGER>>" not in r["reply"]
+
+
+def test_ai_never_sees_personal_info(client, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(main, "call_ai", lambda m, h: seen.setdefault("m", m) or "ok")
+    client.post("/ask", json={"message": "my name is Selam, call 0911234567"})
+    assert "Selam" not in seen["m"] and "0911234567" not in seen["m"]
+
+
+def test_ai_failure_gives_safe_fallback(client, monkeypatch):
+    def boom(m, h):
+        raise RuntimeError("api down")
+    monkeypatch.setattr(main, "call_ai", boom)
+    r = client.post("/ask", json={"message": "what is 7711?"}).json()
+    assert "7711" in r["reply"]
+
+
+def test_rejects_huge_input(client):
+    assert client.post("/ask", json={"message": "a" * 5000}).status_code == 422
+
+
+def test_rate_limit(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai", lambda m, h: "ok")
+    codes = [client.post("/ask", json={"message": "hi"}).status_code for _ in range(25)]
+    assert 429 in codes

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hanna",
+    "title": "የሀና እራት · Hanna's dinner",
+    "start": "s1",
+    "screens": {
+      "s1": {
+        "text": "TODO(AM): Hanna's husband comes home angry because dinner is late. He raises his hand. Later her mother says, 'All husbands do this. Be patient.'",
+        "choices": [
+          { "label": "TODO(AM): Stay quiet, it's normal", "next": "s2a" },
+          { "label": "TODO(AM): Tell a close friend", "next": "s2b" }
+        ]
+      },
+      "s2a": {
+        "text": "TODO(AM): Weeks pass. It happens again, and worse. Hanna wonders: does he really have the right?",
+        "choices": [{ "label": "TODO(AM): What does the law say?", "next": "end1" }]
+      },
+      "s2b": {
+        "text": "TODO(AM): Her friend listens and believes her. She says there's a free, secret phone line.",
+        "choices": [{ "label": "TODO(AM): Find out more", "next": "end1" }]
+      },
+      "end1": {
+        "text": "TODO(AM): Hanna learns she is not alone, and it is not her fault.",
+        "fact": "TODO(AM): A husband has no right to hit his wife. Ethiopian law treats it as a crime, and 70% of Ethiopians say it is never justified.",
+        "source": "MYTH-1, LAW-1, STAT-3",
+        "help": "7711"
+      }
+    }
+  }
+]
