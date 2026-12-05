@@ -21,6 +21,21 @@ export function jdnToEth(j) {
 export const gregToEth = (y, m, d) => jdnToEth(gregToJdn(y, m, d));
 export const ethToGreg = (y, m, d) => jdnToGreg(ethToJdn(y, m, d));
 
+export function validateEthDate(y, m, d) {
+  if (!Number.isInteger(y) || y < 1900 || y > 2100) return "year";
+  if (!Number.isInteger(m) || !Number.isInteger(d)) return "day";
+  const maxDay = m >= 1 && m <= 12 ? 30 : m === 13 ? (y % 4 === 3 ? 6 : 5) : 0;
+  return d >= 1 && d <= maxDay ? null : "day";
+}
+
+export function validateGregDate(y, m, d) {
+  if (!Number.isInteger(y) || y < 1900 || y > 2100) return "year";
+  if (!Number.isInteger(m) || !Number.isInteger(d) || m < 1 || m > 12) return "day";
+  const leapYear = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return d >= 1 && d <= daysInMonth[m - 1] ? null : "day";
+}
+
 export const ETH_MONTHS = [
   ["መስከረም", "Meskerem"], ["ጥቅምት", "Tikimt"], ["ኅዳር", "Hidar"], ["ታኅሣሥ", "Tahsas"],
   ["ጥር", "Tir"], ["የካቲት", "Yekatit"], ["መጋቢት", "Megabit"], ["ሚያዝያ", "Miyazya"],
