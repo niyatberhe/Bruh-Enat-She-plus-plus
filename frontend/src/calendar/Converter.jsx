@@ -87,12 +87,23 @@ export default function Converter({ onUnlock }) {
   }
 
   const months = dir === "e2g" ? ETH_MONTHS.map((month) => `${month[0]} · ${month[1]}`) : ENGLISH_MONTHS;
+  const isEthTab = dir === "e2g";
+  const gennaEth = isEthTab ? gregToEth(ethToGreg(today.eth.y, 4, 29).y, 1, 7) : null;
   const usefulDates = [
-    { name: "Enkutatash", month: 1, day: 1 },
-    { name: "Meskel", month: 1, day: 17 },
-    { name: "Genna", month: 4, day: 29 },
-    { name: "Timket", month: 5, day: 11 },
-  ].map((date) => ({ ...date, greg: ethToGreg(today.eth.y, date.month, date.day) }));
+    { name: isEthTab ? "እንቁጣጣሽ" : "Enkutatash", month: 1, day: 1 },
+    { name: isEthTab ? "መስቀል" : "Meskel", month: 1, day: 17 },
+    { name: isEthTab ? "ገና" : "Genna", month: isEthTab ? gennaEth.m : 4, day: isEthTab ? gennaEth.d : 29 },
+    { name: isEthTab ? "ጥምቀት" : "Timket", month: 5, day: 11 },
+  ].map((date) => {
+    const greg = ethToGreg(today.eth.y, date.month, date.day);
+    return {
+      ...date,
+      greg,
+      label: isEthTab
+        ? `${ETH_MONTHS[date.month - 1][0]} ${date.day}, ${today.eth.y} ዓ.ም.`
+        : `${ENGLISH_MONTHS[greg.m - 1]} ${greg.d}, ${greg.y}`,
+    };
+  });
 
   return (
     <main className="conv">
@@ -150,15 +161,15 @@ export default function Converter({ onUnlock }) {
 
       <section className="conv-useful" aria-labelledby="conv-useful-title">
         <div className="conv-useful-heading">
-          <h2 id="conv-useful-title">Useful dates</h2>
-          <span>Ethiopian year {today.eth.y}</span>
+          <h2 id="conv-useful-title">{isEthTab ? "ጠቃሚ ቀናት" : "Useful dates"}</h2>
+          <span>{isEthTab ? `${today.eth.y} ዓ.ም.` : `Ethiopian year ${today.eth.y}`}</span>
         </div>
         <ul>
           {usefulDates.map((date) => (
             <li key={date.name}>
               <span>{date.name}</span>
               <time dateTime={`${date.greg.y}-${String(date.greg.m).padStart(2, "0")}-${String(date.greg.d).padStart(2, "0")}`}>
-                {ENGLISH_MONTHS[date.greg.m - 1]} {date.greg.d}, {date.greg.y}
+                {date.label}
               </time>
             </li>
           ))}
