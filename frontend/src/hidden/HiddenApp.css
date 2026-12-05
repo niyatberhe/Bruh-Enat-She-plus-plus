@@ -75,14 +75,14 @@
     color: #fff;
   }
   
-  /* Quick exit top button */
-  .quick-exit-top {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+  /* Quick exit top button — pill shape for text */
+.quick-exit-top {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-full);
     background: var(--ink);
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 0.85rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -95,7 +95,6 @@
   .quick-exit-top:active {
     background: var(--danger);
   }
-  
   /* Main content — extra padding so chat input isn't covered */
   .main-content {
     flex: 1;

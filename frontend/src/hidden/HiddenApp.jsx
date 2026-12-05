@@ -41,11 +41,13 @@ export default function HiddenApp() {
             >አማ</button>
           </div>
           {/* Quick exit — separated, >= 44px */}
-          <button
-            className="quick-exit-top"
-            onClick={() => { window.location.replace('https://www.google.com/search?q=ethiopian+calendar'); }}
-            aria-label="Quick exit"
-          >✕</button>
+<button
+  className="quick-exit-top"
+  onClick={() => { window.location.replace('https://www.google.com/search?q=ethiopian+calendar'); }}
+  aria-label="Quick exit"
+>
+  {lang === 'am' ? 'ውጣ' : 'Leave'}
+</button>
         </div>
       </header>
 
