@@ -46,11 +46,14 @@ DANGER_WORDS = {
     "am": [
         "ይገድለኛል", "ሊገድለኝ", "ሊገድሉኝ", "ይገድሉኛል", "እገድልሻለሁ",   # kill me / threats
         "ደበደበኝ", "እየደበደበኝ", "ይደበድበኛል", "ደበደቡኝ",              # beating
-        "አነቀኝ", "ሊያንቀኝ",                                            # strangling
+        "መታኝ", "እየመታኝ", "ይመታኛል",                                  # hitting me now (AM check; avoids መምታት)
+        "አነቀኝ", "ሊያንቀኝ", "እያነቀኝ",                                 # strangling / choking (AM check)
         "ደፈረኝ", "ተደፈርኩ", "ደፈሩኝ", "አስገድዶ",                       # rape / by force
         "ራሴን ላጥፋ", "ራሴን ማጥፋት", "ራሴን አጠፋለሁ", "መሞት እፈልጋለሁ",   # self-harm
+        "መኖር አልፈልግም", "መኖር ሰልችቶኛል", "ራሴን ልግደል", "ራሴን መግደል",  # self-harm (AM check)
         "ቢላ", "ሽጉጥ", "መሳሪያ",                                        # weapons
         "ዘግቶብኛል", "ቆልፎብኛል", "አግቶኛል",                             # locked in / held
+        "መውጣት አልቻልኩም", "አልለቅሽም",                                  # trapped / won't let go (AM check)
         "እርዱኝ", "አድኑኝ",                                              # help me / save me
     ],
     "om": [  # Afaan Oromoo
@@ -61,11 +64,18 @@ DANGER_WORDS = {
         "ክቐትለኒ", "ቀቲሉኒ", "ወቒዑኒ", "ዓመጸኒ", "ርእሰይ ክቐትል", "ሓግዙኒ",
     ],
     "en": [
-        "kill me", "going to kill", "will kill", "kill myself", "end my life",
-        "want to die", "suicide", "beating me", "beat me", "hitting me", "hit me",
-        "choked me", "choking me", "strangled", "raped", "rape me", "forced me",
-        "knife", "gun", "locked me in", "won't let me leave", "help me now",
-        "in danger", "he is coming", "bleeding",
+        "kill me", "going to kill", "will kill", "wants to kill me",
+        "threatened to kill", "threatening to kill",
+        "kill myself", "end my life", "want to die", "suicide",
+        "don't want to live", "do not want to live", "dont want to live",
+        "hurt myself", "harm myself",
+        "beating me", "he beat me", "hitting me", "he hit me",
+        "choked me", "choking me", "choking", "strangled", "strangling me",
+        "raped", "rape me", "forced me",
+        "knife", "gun", "weapon",
+        "locked me in", "locked in", "locking me in",
+        "won't let me leave", "wont let me leave", "won't let me out",
+        "help me now", "in danger", "he is coming", "bleeding",
     ],
 }
 

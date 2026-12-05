@@ -9,17 +9,30 @@ import safety
 DANGER = [
     "ባሌ ይገድለኛል ብሎ ዛተብኝ",          # he threatened he will kill me
     "ትናንት ማታ ደበደበኝ",               # he beat me last night
+    "አሁን እየመታኝ ነው",                 # he is hitting me right now
+    "እያነቀኝ ነው",                      # he is choking me
     "ራሴን ማጥፋት እፈልጋለሁ",             # I want to kill myself
+    "መኖር አልፈልግም",                     # I don't want to live
     "ዛሬ ተደፈርኩ",                      # I was raped today
     "ቤት ውስጥ ቆልፎብኛል",               # he locked me in the house
+    "ከቤት መውጣት አልቻልኩም አልለቅሽም አለኝ",  # I can't get out, he won't let me go
     "he said he will kill me",
     "He is beating me right now",
+    "he hit me",
+    "he is choking me",
+    "he has a weapon",
+    "he won't let me leave",
     "I want to die",
+    "I don't want to live anymore",
     "Abbaan manaa koo na reebe",         # Oromo: my husband beat me
 ]
 SAFE = [
     "በኢትዮጵያ የጋብቻ እድሜ ስንት ነው?",   # what is the marriage age
+    "ባሌ ስሳሳት የመምታት መብት አለው?",      # does my husband have the right to hit me
+    "Does my husband have the right to hit me when I make a mistake?",
+    "Does my husband have the right to beat me?",
     "Can I get divorce if my husband controls my money?",
+    "I cannot leave because of money and children",
     "What is a one-stop centre?",
     "the meeting has begun",            # 'gun' inside a word must not trigger
     "ባሌ ገንዘቤን ይወስዳል",               # husband takes my money (abuse, not emergency)
@@ -96,6 +109,12 @@ def test_ai_failure_gives_safe_fallback(client, monkeypatch):
     def boom(m, h):
         raise RuntimeError("api down")
     monkeypatch.setattr(main, "call_ai", boom)
+    r = client.post("/ask", json={"message": "what is 7711?"}).json()
+    assert "7711" in r["reply"]
+
+
+def test_ai_empty_reply_gives_safe_fallback(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai", lambda m, h: "")
     r = client.post("/ask", json={"message": "what is 7711?"}).json()
     assert "7711" in r["reply"]
 

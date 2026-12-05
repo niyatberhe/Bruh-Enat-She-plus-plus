@@ -21,9 +21,9 @@ from pydantic import BaseModel, Field
 
 import safety
 
-load_dotenv()
+load_dotenv(Path(__file__).parent / ".env", override=True)
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
 ALLOWED_ORIGINS = [o for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o]
 KNOWLEDGE = (Path(__file__).parent / "knowledge_pack.md").read_text(encoding="utf-8")
 DANGER_TAG = "<<DANGER>>"
@@ -121,7 +121,12 @@ def call_ai(message: str, history: list[Turn]) -> str:
     resp = get_client().models.generate_content(
         model=MODEL,
         contents=contents,
-        config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.2, max_output_tokens=600),
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM,
+            temperature=0.2,
+            max_output_tokens=2048,
+            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+        ),
     )
     return resp.text or ""
 
@@ -143,7 +148,10 @@ def ask(body: AskIn, request: Request) -> AskOut:
 
     try:
         reply = call_ai(clean, body.history)
-    except Exception:                                 # never leak errors or text
+    except Exception:                             # never leak errors or text
+        reply = FALLBACK[lang]
+
+    if not reply or not reply.strip():
         reply = FALLBACK[lang]
 
     if reply.lstrip().startswith(DANGER_TAG):        # layer 2: AI flag
