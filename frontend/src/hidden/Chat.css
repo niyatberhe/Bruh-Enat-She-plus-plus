@@ -21,4 +21,6 @@
 .danger strong { font-size: 1.15rem; display: block; }
 .danger-calls { display: flex; gap: 8px; margin: 10px 0; }
 .danger-calls a { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 10px; background: #c62828; color: #fff; font-weight: 700; text-decoration: none; font-size: 1.25rem; }
+.danger-more { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.danger-more a { min-height: 44px; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid #c62828; color: #7a1010; font-weight: 600; font-size: .85rem; text-decoration: none; }
 .danger ul { margin: 0; padding-left: 18px; }

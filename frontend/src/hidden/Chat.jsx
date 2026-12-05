@@ -5,7 +5,12 @@ import DangerCard from "./DangerCard.jsx";
 import { onWipe } from "../safety/bus.js";
 import "./Chat.css";
 
-const SUGGESTIONS = ["ባሌ የመምታት መብት አለው?", "ከ18 ዓመት በታች ማግባት ይቻላል?", "7711 ምንድን ነው?"];
+const SUGGESTIONS = [
+  "ባሌ የመምታት መብት አለው?",
+  "Abbaan manaa koo na reebuuf mirga qabaa?",
+  "ሰብኣየይ ክሃርመኒ መሰል ኣለዎ ድዩ?",
+  "7711 ምንድን ነው?",
+];
 
 const TOKEN_RE = /(\*\*[^*]+\*\*|\[[A-Z]+-\d+\]|\+251\s?11\s?550\s?8394|\b(?:991|7711|6388|8044)\b)/g;
 
@@ -53,7 +58,10 @@ export default function Chat({ go }) {
       setMsgs((m) => [...m, { role: "model", text: r.reply, card: r.danger ? r.card : null }]);
     } catch {
       if (reqGen !== genRef.current) return;
-      setMsgs((m) => [...m, { role: "model", text: "ይቅርታ፣ አሁን መገናኘት አልተቻለም። 7711 ደውዪ። አደጋ ላይ ከሆንሽ 991።" }]);
+      setMsgs((m) => [...m, {
+        role: "model",
+        text: "ይቅርታ፣ አሁን መገናኘት አልተቻለም። 7711 (ድጋፍ) · 991 (ፖሊስ) · 6388 (Setaweet) · 8044 (MSI) · +251 11 550 8394 (EWLA)።",
+      }]);
     } finally {
       if (reqGen === genRef.current) setBusy(false);
     }
@@ -77,7 +85,7 @@ export default function Chat({ go }) {
       </div>
       <div className="chat-bar">
         <form className="chat-input" onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="ጥያቄሽን ጻፊ…" maxLength={1000} autoComplete="off" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="ጥያቄ ጻፊ · Gaafadhu · ሕቶ ጽሓፊ · Ask…" maxLength={1000} autoComplete="off" />
           <button type="submit" disabled={busy || !input.trim()} aria-label="Send">➤</button>
         </form>
         <small className="chat-disclaimer">AI መመሪያ · አጠቃላይ መረጃ እንጂ የሕግ ምክር አይደለም · ምንም አይቀመጥም</small>

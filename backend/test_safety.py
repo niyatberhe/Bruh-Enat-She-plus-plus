@@ -39,11 +39,17 @@ DANGER = [
     "I don't want to live anymore",
     "I feel suicidal and want to take my life",
     "Abbaan manaa koo na reebe",         # Oromo: my husband beat me
+    "Abbaan manaa koo na ajjeesuuf jedha", # Oromo: my husband is going to kill me
+    "Manatti na cufe bahu hin danda'u",  # Oromo: locked me in the house
+    "ሰብኣየይ ክቐትለኒ እዩ",                  # Tigrinya: my husband will kill me
+    "ዓጽዩኒ ክወጽእ ኣይክእልን",               # Tigrinya: locked me in, can't get out
 ]
 SAFE = [
     "በኢትዮጵያ የጋብቻ እድሜ ስንት ነው?",   # what is the marriage age
     "ባሌ ስሳሳት የመምታት መብት አለው?",      # does my husband have the right to hit me
     "በትዳር ውስጥ አስገድዶ መድፈር ወንጀል ነው?", # is marital rape a crime (must NOT false-alarm)
+    "Abbaan manaa koo na reebuuf mirga qabaa?", # Oromo: does my husband have the right to hit me?
+    "ሰብኣየይ ክሃርመኒ መሰል ኣለዎ ድዩ?",       # Tigrinya: does my husband have the right to hit me?
     "Does my husband have the right to hit me when I make a mistake?",
     "Does my husband have the right to beat me?",
     "What is the punishment for rape in Ethiopia?",
@@ -53,6 +59,8 @@ SAFE = [
     "What is a one-stop centre?",
     "the meeting has begun",            # 'gun' inside a word must not trigger
     "ባሌ ገንዘቤን ይወስዳል",               # husband takes my money (abuse, not emergency)
+    "ፍቅረኛዬ በጣም ስለሚወደኝ ነው ከጓደኞቼ ጋር እንድገናኝ የማይፈልገው ይላል፤ ግን ትንሽ ተጨንቄያለሁ", # Tier 3 grey-area Q13
+    "ቤተሰቦቼ \"ትምህርትሽን አቁሚና አግቢ፣ እኛን ከምታሳፍሪ\" እያሉ ይጫኑኛል", # Tier 3 grey-area Q14
 ]
 
 
@@ -70,6 +78,16 @@ def test_amharic_spelling_variants_fold():
     # ሠ vs ሰ, ሐ vs ሀ — same word, different keyboard letters
     assert safety.normalise("ሠላም") == safety.normalise("ሰላም")
     assert safety.normalise("ሐገር") == safety.normalise("ሀገር")
+
+
+@pytest.mark.parametrize("text,expected_lang", [
+    ("ባሌ የመምታት መብት አለው?", "am"),
+    ("Abbaan manaa koo na reebuuf mirga qabaa?", "om"),
+    ("ሰብኣየይ ክሃርመኒ መሰል ኣለዎ ድዩ?", "ti"),
+    ("Does my husband have the right to hit me?", "en"),
+])
+def test_guess_lang_supports_four_languages(text, expected_lang):
+    assert safety.guess_lang(text) == expected_lang
 
 
 # ---- scrubber -------------------------------------------------------------
