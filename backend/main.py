@@ -7,6 +7,8 @@ Privacy by design:
 - Personal info is scrubbed before anything leaves this server.
 - Danger check runs in code first; the emergency card does not depend on the AI.
 """
+import base64
+import binascii
 import hashlib
 import os
 import time
@@ -114,6 +116,19 @@ class AskOut(BaseModel):
     card: dict | None = None
 
 
+_ALLOWED_AUDIO_MIMES = {
+    "audio/webm", "audio/mp4", "audio/m4a", "audio/x-m4a",
+    "audio/mpeg", "audio/mp3", "audio/ogg", "audio/wav", "audio/aac", "audio/flac",
+}
+_MAX_AUDIO_BYTES = 5 * 1024 * 1024
+
+
+class AskAudioIn(BaseModel):
+    audio_b64: str = Field(min_length=8, max_length=7_000_000)
+    mime_type: str = Field(default="audio/webm", max_length=64)
+    history: list[Turn] = Field(default_factory=list, max_length=10)
+
+
 _client = None
 
 
@@ -125,13 +140,19 @@ def get_client():
     return _client
 
 
-def call_ai(message: str, history: list[Turn]) -> str:
+def _build_contents(history: list[Turn], user_parts: list) -> list:
     from google.genai import types
 
     contents = [
         types.Content(role=t.role, parts=[types.Part(text=safety.scrub(t.text))]) for t in history
     ]
-    contents.append(types.Content(role="user", parts=[types.Part(text=message)]))
+    contents.append(types.Content(role="user", parts=user_parts))
+    return contents
+
+
+def _generate(contents: list) -> str:
+    from google.genai import types
+
     resp = get_client().models.generate_content(
         model=MODEL,
         contents=contents,
@@ -143,6 +164,24 @@ def call_ai(message: str, history: list[Turn]) -> str:
         ),
     )
     return resp.text or ""
+
+
+def call_ai(message: str, history: list[Turn]) -> str:
+    from google.genai import types
+
+    return _generate(_build_contents(history, [types.Part(text=message)]))
+
+
+def call_ai_audio(audio_bytes: bytes, mime_type: str, history: list[Turn]) -> str:
+    from google.genai import types
+
+    prompt = (
+        "Listen to the user's voice message (which may be in Amharic, Afaan Oromoo, Tigrinya, or English). "
+        "Follow all SYSTEM rules strictly: reply in the same language she speaks, never repeat any spoken "
+        "name, phone number, or address, and start with <<DANGER>> if she is in immediate danger."
+    )
+    parts = [types.Part.from_bytes(data=audio_bytes, mime_type=mime_type), types.Part(text=prompt)]
+    return _generate(_build_contents(history, parts))
 
 
 FALLBACK = {
@@ -169,6 +208,15 @@ FALLBACK = {
 }
 
 
+def _finalize_reply(reply: str, lang: str, danger: bool) -> AskOut:
+    if reply.lstrip().startswith(DANGER_TAG):        # layer 2: AI flag
+        danger = True
+        reply = reply.replace(DANGER_TAG, "", 1).strip()
+
+    reply = safety.filter_output(reply)               # only official numbers out
+    return AskOut(reply=reply, danger=danger, card=safety.EMERGENCY_CARD[lang] if danger else None)
+
+
 @app.post("/ask", response_model=AskOut)
 def ask(body: AskIn, request: Request) -> AskOut:
     if not _rate_ok(request.client.host if request.client else "unknown"):
@@ -186,12 +234,39 @@ def ask(body: AskIn, request: Request) -> AskOut:
     if not reply or not reply.strip():
         reply = offline.answer(clean, lang=lang, danger=danger) or FALLBACK[lang]
 
-    if reply.lstrip().startswith(DANGER_TAG):        # layer 2: AI flag
-        danger = True
-        reply = reply.replace(DANGER_TAG, "", 1).strip()
+    return _finalize_reply(reply, lang, danger)
 
-    reply = safety.filter_output(reply)               # only official numbers out
-    return AskOut(reply=reply, danger=danger, card=safety.EMERGENCY_CARD[lang] if danger else None)
+
+@app.post("/ask-audio", response_model=AskOut)
+def ask_audio(body: AskAudioIn, request: Request) -> AskOut:
+    if not _rate_ok(request.client.host if request.client else "unknown"):
+        raise HTTPException(429, "Too many requests")
+
+    base_mime = body.mime_type.split(";", 1)[0].strip().lower()
+    if base_mime not in _ALLOWED_AUDIO_MIMES:
+        raise HTTPException(422, "Unsupported audio format")
+    if base_mime in {"audio/m4a", "audio/x-m4a"}:
+        base_mime = "audio/mp4"
+
+    try:
+        audio_bytes = base64.b64decode(body.audio_b64, validate=True)
+    except (binascii.Error, ValueError):
+        raise HTTPException(422, "Invalid audio payload")
+    if not audio_bytes or len(audio_bytes) > _MAX_AUDIO_BYTES:
+        raise HTTPException(422, "Invalid audio size")
+
+    try:
+        reply = call_ai_audio(audio_bytes, base_mime, body.history)
+    except Exception:                             # audio stays in RAM only, never logged
+        reply = ""
+    finally:
+        del audio_bytes
+
+    if not reply or not reply.strip():
+        reply = offline.voice_fallback("am")
+
+    lang = safety.guess_lang(reply)
+    return _finalize_reply(reply, lang, False)
 
 
 @app.get("/health")

@@ -290,26 +290,13 @@ def answer(message: str, lang: str | None = None, danger: bool | None = None) ->
         if not selected:
             selected.append("LIMIT-3")
 
-    if grey_question is not None:
-        # Tier 3 reflective exploration: do not dump hotlines on turn 1
-        seen_grey: set[str] = set()
-        for eid in selected:
-            if eid in seen_grey:
-                continue
-            seen_grey.add(eid)
-            formatted = _format_entry(eid, lang)
-            if formatted:
-                lines.append(formatted)
-        lines.append(grey_question)
-        return safety.filter_output("\n\n".join(lines))
-
-    # Tier 1 / Tier 2 / unmatched fallback: include all official help centres & numbers
-    for help_id in _ALL_HELP_IDS:
-        if help_id not in selected:
-            selected.append(help_id)
-
-    if not lines:
-        lines.append(_OPENING[lang])
+    if grey_question is None:
+        # Tier 1 / Tier 2 / unmatched fallback: include all official help centres & numbers
+        for help_id in _ALL_HELP_IDS:
+            if help_id not in selected:
+                selected.append(help_id)
+        if not lines:
+            lines.append(_OPENING[lang])
 
     seen: set[str] = set()
     for eid in selected:
@@ -320,4 +307,39 @@ def answer(message: str, lang: str | None = None, danger: bool | None = None) ->
         if formatted:
             lines.append(formatted)
 
+    if grey_question is not None:
+        lines.append(grey_question)
+
     return safety.filter_output("\n\n".join(lines))
+
+
+def voice_fallback(lang: str = "am") -> str:
+    """Offline/error fallback when audio cannot be processed by Gemini."""
+    intro = {
+        "am": "ድምፅ ለመተርጎም ኢንተርኔት ያስፈልጋል። ከመስመር ውጭ መረጃ ለማግኘት ጥያቄሽን በጽሑፍ ጻፊ ወይም ከታች ያሉትን መስመሮች ተጠቀሚ፦",
+        "om": "Sagalee hiikuuf intarneetiin barbaachisa. Odeeffannoo sarara alaa argachuuf barreeffamaan gaafadhu ykn sararoota armaan gadii bilbili:",
+        "ti": "ድምጺ ንምትርጓም ኢንተርነት የድሊ። ብዘይ ኢንተርነት መምርሒ ንምርካብ ብጽሑፍ ጽሓፊ ወይ ነዞም ዝስዕቡ መስመራት ተጠቐሚ፦",
+        "en": "Voice input needs an internet connection. Type your question to use the offline guide, or contact these verified services:",
+    }.get(lang, "Voice input needs an internet connection.")
+    help_lines = [intro]
+    for hid in _ALL_HELP_IDS:
+        formatted = _format_entry(hid, lang)
+        if formatted:
+            help_lines.append(formatted)
+    return safety.filter_output("\n\n".join(help_lines))
+
+
+def voice_fallback(lang: str = "am") -> str:
+    """Offline/error fallback when audio cannot be processed by Gemini."""
+    intro = {
+        "am": "ድምፅ ለመተርጎም ኢንተርኔት ያስፈልጋል። ከመስመር ውጭ መረጃ ለማግኘት ጥያቄሽን በጽሑፍ ጻፊ ወይም ከታች ያሉትን መስመሮች ተጠቀሚ፦",
+        "om": "Sagalee hiikuuf intarneetiin barbaachisa. Odeeffannoo sarara alaa argachuuf barreeffamaan gaafadhu ykn sararoota armaan gadii bilbili:",
+        "ti": "ድምጺ ንምትርጓም ኢንተርነት የድሊ። ብዘይ ኢንተርነት መምርሒ ንምርካብ ብጽሑፍ ጽሓፊ ወይ ነዞም ዝስዕቡ መስመራት ተጠቐሚ፦",
+        "en": "Voice input needs an internet connection. Type your question to use the offline guide, or contact these verified services:",
+    }.get(lang, "Voice input needs an internet connection.")
+    help_lines = [intro]
+    for hid in _ALL_HELP_IDS:
+        formatted = _format_entry(hid, lang)
+        if formatted:
+            help_lines.append(formatted)
+    return safety.filter_output("\n\n".join(help_lines))

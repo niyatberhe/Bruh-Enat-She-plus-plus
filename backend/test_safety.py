@@ -1,4 +1,6 @@
 """Run:  pytest -q      (no API key needed — the AI is faked)"""
+import base64
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -162,3 +164,36 @@ def test_rate_limit(client, monkeypatch):
     monkeypatch.setattr(main, "call_ai", lambda m, h: "ok")
     codes = [client.post("/ask", json={"message": "hi"}).status_code for _ in range(25)]
     assert 429 in codes
+
+
+# ---- voice (/ask-audio, AI faked) ------------------------------------------
+_SAMPLE_AUDIO_B64 = base64.b64encode(b"RIFF\x00\x00\x00\x00WAVEfmt ").decode()
+
+
+def test_audio_returns_reply_and_strips_invented_numbers(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai_audio", lambda b, m, h: "Call 7711 [HELP-2] or 0911000000")
+    r = client.post("/ask-audio", json={"audio_b64": _SAMPLE_AUDIO_B64, "mime_type": "audio/webm;codecs=opus"})
+    assert r.status_code == 200
+    data = r.json()
+    assert "7711" in data["reply"] and "0911000000" not in data["reply"] and data["danger"] is False
+
+
+def test_audio_danger_tag_triggers_card(client, monkeypatch):
+    monkeypatch.setattr(main, "call_ai_audio", lambda b, m, h: "<<DANGER>> አሁኑኑ 991 ደውዪ [HELP-1]")
+    data = client.post("/ask-audio", json={"audio_b64": _SAMPLE_AUDIO_B64, "mime_type": "audio/mp4"}).json()
+    assert data["danger"] is True and "<<DANGER>>" not in data["reply"]
+    assert data["card"]["title"] == "አሁን ደህና ነሽ?"
+
+
+def test_audio_failure_gives_offline_voice_fallback(client, monkeypatch):
+    def boom(b, m, h):
+        raise RuntimeError("offline")
+    monkeypatch.setattr(main, "call_ai_audio", boom)
+    data = client.post("/ask-audio", json={"audio_b64": _SAMPLE_AUDIO_B64, "mime_type": "audio/webm"}).json()
+    for helpline in ("7711", "991", "6388", "8044", "550 8394"):
+        assert helpline in data["reply"]
+
+
+def test_audio_rejects_bad_mime_or_base64(client):
+    assert client.post("/ask-audio", json={"audio_b64": _SAMPLE_AUDIO_B64, "mime_type": "video/mp4"}).status_code == 422
+    assert client.post("/ask-audio", json={"audio_b64": "not!valid!b64", "mime_type": "audio/webm"}).status_code == 422

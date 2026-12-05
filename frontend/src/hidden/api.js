@@ -293,3 +293,33 @@ export async function askGuide(message, history) {
   }
   return offlineAsk(message);
 }
+
+async function blobToBase64(blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+export function offlineVoiceFallback() {
+  const reply = `ድምፅ ለመተርጎም ኢንተርኔት ያስፈልጋል። ከመስመር ውጭ መረጃ ለማግኘት ጥያቄሽን በጽሑፍ ጻፊ።\n(Voice input needs internet; type your question to use the offline guide.)\n\n${OFFLINE_HELP_BLOCK.am}`;
+  return { reply, danger: false, card: null };
+}
+
+export async function askAudio(blob, history) {
+  try {
+    const audio_b64 = await blobToBase64(blob);
+    const r = await fetch(`${API_BASE}/ask-audio`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ audio_b64, mime_type: blob.type || "audio/webm", history }),
+    });
+    if (r.ok) return await r.json(); // { reply, danger, card }
+    if (r.status === 400 || r.status === 422) throw new Error(String(r.status));
+  } catch (err) {
+    if (err instanceof Error && (err.message === "400" || err.message === "422")) throw err;
+  }
+  return offlineVoiceFallback();
+}
