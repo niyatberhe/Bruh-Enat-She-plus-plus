@@ -1,8 +1,26 @@
+body:has(.conv) {
+  background: #ffffff;
+  color: #1f2933;
+}
+
 .conv {
+  --accent: #2f5d8a;
+  --soft: #eef3f8;
+  --line: #d5dde5;
+  --ink: #1f2933;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --primary: #2f5d8a;
+  --primary-soft: #eef3f8;
+  --accent-soft: #eef3f8;
+  --ink-light: #4b5563;
   width: min(100%, 520px);
   min-height: 100vh;
   margin: 0 auto;
   padding: 22px 18px 36px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans Ethiopic", "Nyala", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .conv-header {
